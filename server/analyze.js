@@ -133,14 +133,19 @@ Reply ONLY with JSON in this shape:
 {"score": <0-100>, "matchedSkills": [...], "missingSkills": [...], "suggestions": ["...", "..."]}
 Resume:\n${resumeText.slice(0, 8000)}\n\nJob description:\n${jobText.slice(0, 4000)}`;
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
-    }
-  );
+  let res;
+  for (const model of ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']) {
+    res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+      }
+    );
+    if (res.ok) break;
+    console.error(`Gemini model ${model} failed: ${res.status}`);
+  }
   if (!res.ok) throw new Error(`Gemini API ${res.status}`);
   const data = await res.json();
   const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
