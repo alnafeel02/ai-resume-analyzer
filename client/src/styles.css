@@ -1,0 +1,73 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(160deg, #0f1226, #1b1f3b 55%, #251b3f);
+  color: #ececf4;
+  min-height: 100vh;
+}
+
+.page { max-width: 860px; margin: 0 auto; padding: 40px 18px 30px; }
+
+header { text-align: center; margin-bottom: 28px; }
+header h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 10px; }
+header p { color: #b9b9d0; margin: 0 auto; max-width: 560px; line-height: 1.55; }
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 22px;
+  backdrop-filter: blur(8px);
+}
+
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tabs button {
+  flex: 1; padding: 10px; border-radius: 10px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #cfcfe2; font-weight: 600;
+}
+.tabs button.active { background: #6d5df6; color: #fff; border-color: #6d5df6; }
+
+.upload {
+  display: block; border: 2px dashed rgba(255,255,255,0.28); border-radius: 12px;
+  padding: 28px 16px; text-align: center; cursor: pointer; color: #cfcfe2;
+}
+.upload:hover { border-color: #6d5df6; }
+.upload input { display: none; }
+
+.label { display: block; margin: 18px 0 8px; font-weight: 600; }
+
+textarea {
+  width: 100%; border-radius: 12px; padding: 12px; resize: vertical;
+  border: 1px solid rgba(255,255,255,0.18); background: rgba(0,0,0,0.28); color: #ececf4;
+  font-family: inherit; font-size: 0.92rem; line-height: 1.5;
+}
+
+.analyze {
+  width: 100%; margin-top: 18px; padding: 14px; border: none; border-radius: 12px;
+  background: linear-gradient(90deg, #6d5df6, #a855f7); color: #fff;
+  font-size: 1rem; font-weight: 700; cursor: pointer;
+}
+.analyze:disabled { opacity: 0.6; cursor: wait; }
+
+.error { color: #fca5a5; margin-top: 12px; }
+
+.score-wrap { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.score-ring {
+  width: 110px; height: 110px; border-radius: 50%; border: 8px solid;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.7rem; font-weight: 800; flex: none;
+}
+.engine { color: #9a9ab5; font-size: 0.85rem; }
+
+.results h3 { margin: 22px 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+.chip.ok { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+.chip.missing { background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+
+.checks, .suggestions { margin: 0; padding-left: 20px; line-height: 1.9; color: #d8d8ea; }
+
+footer { text-align: center; color: #8a8aa5; font-size: 0.85rem; padding-top: 8px; }
